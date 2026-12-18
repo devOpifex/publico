@@ -8,6 +8,10 @@
  *   Sidebar     .pb-nav  .pb-nav__title  .pb-nav__list  .pb-nav__item  .pb-nav__link
  *               .pb-nav__group  .pb-nav__group-title
  *   Content     .pb-content (plain semantic HTML inside)
+ *   R reference .pb-rd  .pb-rd__section  .pb-rd__section--{usage,arguments,...}
+ *               .pb-rd__args  .pb-rd__items  .pb-rd__table  .pb-rd__pkg  .pb-rd__eqn  .pb-rd__figure
+ *               .pb-rd-search  .pb-rd-index  .pb-rd-index__item  .pb-rd-index__link
+ *               .pb-rd-index__title  .pb-rd-index__pkg  .pb-rd-index__empty
  *   State       .is-active (current section)  .is-current (current page)
  *               .is-open (group containing the current page)
  */
@@ -102,6 +106,36 @@
 .pb-content img { max-width: 100%; height: auto; }
 .pb-content hr { border: 0; border-top: 1px solid var(--pb-border); margin: 2em 0; }
 .pb-content ul, .pb-content ol { padding-left: 1.5em; }
+
+/* R reference pages */
+[hidden] { display: none !important; }
+.pb-rd dl { margin: 0 0 1rem; }
+.pb-rd dt { font-family: var(--pb-mono); font-size: .925rem; font-weight: 600; color: var(--pb-heading); }
+.pb-rd dd { margin: .15rem 0 .85rem 1.5rem; }
+.pb-rd dd > p:first-child { margin-top: 0; }
+.pb-rd__table { border-collapse: collapse; margin: 1rem 0; }
+.pb-rd__table td { padding: .3rem .75rem; border-bottom: 1px solid var(--pb-border); }
+.pb-rd__pkg { font-weight: 600; }
+.pb-rd__figure { max-width: 100%; }
+
+/* R reference index */
+.pb-rd-index__pkg { color: var(--pb-muted); }
+.pb-rd-search {
+  width: 100%;
+  margin: .5rem 0 1rem;
+  padding: .55rem .8rem;
+  font: inherit;
+  color: var(--pb-fg);
+  background: var(--pb-surface);
+  border: 1px solid var(--pb-border);
+  border-radius: 6px;
+}
+.pb-rd-search:focus { outline: none; border-color: var(--pb-accent); }
+.pb-rd-index { margin: 0; padding: 0; list-style: none; }
+.pb-rd-index__item { padding: .5rem 0; border-bottom: 1px solid var(--pb-border); }
+.pb-rd-index__link code { color: var(--pb-accent); }
+.pb-rd-index__title { display: block; color: var(--pb-muted); font-size: .925rem; }
+.pb-rd-index__empty { color: var(--pb-muted); }
 
 .pb-footer { padding: 2rem 2.5rem; color: var(--pb-muted); font-size: .875rem; }
 .pb-footer:empty { display: none; }

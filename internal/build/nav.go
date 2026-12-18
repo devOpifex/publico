@@ -65,7 +65,7 @@ func writeList(b *strings.Builder, dir, cur *site.Node, root string, pagesOnly b
 	b.WriteString(`<ul class="pb-nav__list">`)
 	for _, c := range dir.Children {
 		switch {
-		case c.IsDir && pagesOnly:
+		case c.Hidden && c != cur, c.IsDir && pagesOnly:
 		case c.IsDir:
 			b.WriteString(`<li class="pb-nav__item pb-nav__group`)
 			if isAncestor(c, cur) {

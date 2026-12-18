@@ -40,6 +40,13 @@
 <h2 id="content">Content</h2>
 <p><code>pb-content</code> wraps the rendered Markdown. Inside it is plain HTML (<code>h1</code> to <code>h6</code>, <code>p</code>, <code>pre</code>, <code>code</code>, <code>blockquote</code>, <code>ul</code>, <code>ol</code>, <code>img</code>), so style it with selectors like <code>.pb-content h2</code>.</p>
 <p>Highlighted code blocks are <code>&lt;pre class=&#34;chroma&#34;&gt;&lt;code class=&#34;language-go&#34;&gt;</code> with Chroma token classes inside; their colours come from <code>syntax.css</code>. Plain code blocks have no <code>chroma</code> class.</p>
+<h2 id="r-reference">R reference</h2>
+<ul>
+<li><code>pb-rd</code> wraps each topic page; <code>pb-rd__section</code> and <code>pb-rd__section--usage</code>, <code>--arguments</code> and so on wrap its sections</li>
+<li><code>pb-rd__args</code> (arguments) and <code>pb-rd__items</code> (other <code>\item</code> lists) are <code>&lt;dl&gt;</code>s</li>
+<li><code>pb-rd__table</code>, <code>pb-rd__pkg</code>, <code>pb-rd__eqn</code>, <code>pb-rd__figure</code></li>
+<li>Index: <code>pb-rd-index__pkg</code>, <code>pb-rd-search</code>, <code>pb-rd-index</code>, <code>pb-rd-index__item</code>, <code>pb-rd-index__link</code>, <code>pb-rd-index__title</code>, <code>pb-rd-index__empty</code></li>
+</ul>
 <h2 id="state">State</h2>
 <ul>
 <li><code>is-active</code>: the current section in the top bar</li>

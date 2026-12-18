@@ -18,22 +18,35 @@ const (
 	StyleFile    = "style.css"
 )
 
-// Node is a directory or a Markdown page.
+// Node is a directory or a page.
 type Node struct {
 	Slug     string
 	Order    int
 	Title    string // pages: first H1 or TitleFromSlug; dirs: title of Index
 	SrcPath  string // slash path relative to the input dir, e.g. "1-examples/0-example-1.md"
 	OutPath  string // slash path relative to the output dir, e.g. "examples/example-1.html"
+	File     string // file to read: a .md or .Rd file
+	Format   Format // how the page is produced
+	Hidden   bool   // rendered, but left out of navigation and indexes
 	IsDir    bool
 	Index    *Node   // dirs only: the index.md page
 	Children []*Node // dirs only: sub-dirs and pages, sorted; never includes Index
 	Parent   *Node   // for pages: the directory containing them
 }
 
+// Format says how a page is produced.
+type Format int
+
+const (
+	Markdown Format = iota // a .md file from the docs dir
+	Rd                     // an .Rd file from an R package's man/ dir
+	RdIndex                // the generated index of an R package's topics
+)
+
 // Asset is a non-Markdown file copied verbatim.
 type Asset struct {
 	SrcPath, OutPath string
+	File             string // path to copy from
 }
 
 // Site is the scanned input.
@@ -46,6 +59,9 @@ type Site struct {
 
 	TemplateOverride string // file path, "" if absent
 	StyleOverride    string // file path, "" if absent
+
+	// RPackage is set when an R package reference section was added.
+	RPackage *RPackage
 }
 
 // Scan walks dir and builds the site tree. Every directory must contain
@@ -117,19 +133,21 @@ func (s *Site) walk(base, srcRel, outRel string, dir *Node, errs *[]error) {
 		case name == "index.md":
 			claim("index.html", name)
 			dir.Index = s.addPage(dir, src, path.Join(outRel, "index.html"), Unordered, "index")
+			dir.Index.File = filepath.Join(full, name)
 		case strings.HasSuffix(name, ".md"):
 			order, slug := ParseName(name)
 			if !claim(slug+".html", name) {
 				continue
 			}
-			dir.Children = append(dir.Children,
-				s.addPage(dir, src, path.Join(outRel, slug+".html"), order, slug))
+			p := s.addPage(dir, src, path.Join(outRel, slug+".html"), order, slug)
+			p.File = filepath.Join(full, name)
+			dir.Children = append(dir.Children, p)
 		default:
 			if !claim(name, name) {
 				continue
 			}
 			out := path.Join(outRel, name)
-			s.Assets = append(s.Assets, Asset{SrcPath: src, OutPath: out})
+			s.Assets = append(s.Assets, Asset{SrcPath: src, OutPath: out, File: filepath.Join(full, name)})
 			s.OutPaths[src] = out
 		}
 	}

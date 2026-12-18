@@ -28,6 +28,13 @@ All generated markup uses these classes, so a theme only needs to target them.
 
 Highlighted code blocks are `<pre class="chroma"><code class="language-go">` with Chroma token classes inside; their colours come from `syntax.css`. Plain code blocks have no `chroma` class.
 
+## R reference
+
+- `pb-rd` wraps each topic page; `pb-rd__section` and `pb-rd__section--usage`, `--arguments` and so on wrap its sections
+- `pb-rd__args` (arguments) and `pb-rd__items` (other `\item` lists) are `<dl>`s
+- `pb-rd__table`, `pb-rd__pkg`, `pb-rd__eqn`, `pb-rd__figure`
+- Index: `pb-rd-index__pkg`, `pb-rd-search`, `pb-rd-index`, `pb-rd-index__item`, `pb-rd-index__link`, `pb-rd-index__title`, `pb-rd-index__empty`
+
 ## State
 
 - `is-active`: the current section in the top bar

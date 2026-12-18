@@ -13,6 +13,7 @@ The input folder can be given as the last argument or with `-in`.
 - `-workers` *(default: number of CPUs)*: parallel workers
 - `-clean`: delete the output folder before building
 - `-dry-run`: print the tree and output paths, write nothing
+- `-reference` *(default `Reference`)*: title of the [R package reference section](../1-writing/3-r-packages.md); the folder name is derived from it
 - `-highlight` *(default `publico`)*: [code highlighting style](../2-theming/2-syntax-highlighting.md); `none` turns it off, `list` prints all styles
 
 ## Exit codes

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>R packages · Publico</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../syntax.css">
+</head>
+<body class="pb-page">
+  <header class="pb-header">
+    <a class="pb-brand" href="../index.html">Publico</a>
+    <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link is-active" aria-current="true" href="../writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../reference/index.html">Reference</a></li></ul></nav>
+  </header>
+  <div class="pb-layout">
+    <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><a class="pb-nav__title" href="../writing/index.html">Writing docs</a><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link" href="../writing/structure.html">Structure and navigation</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../writing/markdown.html">Markdown</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../writing/links-and-assets.html">Links and assets</a></li><li class="pb-nav__item"><a class="pb-nav__link is-current" aria-current="page" href="../writing/r-packages.html">R packages</a></li></ul></nav></aside>
+    <main class="pb-main"><article class="pb-content">
+<h1 id="r-packages">R packages</h1>
+<p>If the folder that contains your docs folder is an R package (it has a <code>DESCRIPTION</code> file and a <code>man/</code> folder), Publico adds a <strong>Reference</strong> section built from the package&#39;s <code>.Rd</code> files. Nothing to configure:</p>
+<pre><code>mypackage/
+  DESCRIPTION
+  man/
+    filter.Rd
+    mutate.Rd
+  docs/
+    index.md
+</code></pre>
+<pre class="chroma"><code class="language-sh"><span class="nb">cd</span> mypackage
+publico
+</code></pre>
+<h2 id="what-you-get">What you get</h2>
+<ul>
+<li>A <strong>Reference</strong> link in the top bar, always last.</li>
+<li>One page per <code>.Rd</code> file, such as <code>reference/filter.html</code>, with the sections R&#39;s own help uses, in the same order: Description, Usage, Arguments, Details, Value, custom sections, Note, Source, References, Author(s), See also and Examples.</li>
+<li>Usage and Examples are highlighted as R code. <code>\dontrun{}</code> blocks are kept and marked <code>## Not run:</code>, like in R; <code>\dontshow{}</code> is left out.</li>
+<li>An index page listing every topic alphabetically, with all its aliases and its title, plus a search box that filters as you type.</li>
+<li><code>\link{}</code> resolves to the page documenting that topic; links to other packages are shown as plain code.</li>
+<li>Images used with <code>\figure{}</code> are copied from <code>man/figures/</code>.</li>
+</ul>
+<p>In the sidebar and index, topics are shown by their <code>\name</code>; each page&#39;s heading is its <code>\title</code>.</p>
+<p>Topics marked <code>\keyword{internal}</code> still get a page, so links to them work, but are left out of the sidebar and index.</p>
+<h2 id="renaming-the-section">Renaming the section</h2>
+<pre class="chroma"><code class="language-sh">publico -reference <span class="s2">&#34;API&#34;</span>
+</code></pre>
+<p>This changes the title and the folder: the pages end up in <code>api/</code>. If your docs already have a top-level folder with the same name, the build stops with an error.</p>
+<h2 id="the-search-box">The search box</h2>
+<p>The search box is the only JavaScript Publico outputs: about ten lines, inlined on the index page. With JavaScript off, the box is hidden and the full list still shows.</p>
+<h2 id="supported-rd-markup">Supported Rd markup</h2>
+<p>Publico reads the Rd files that roxygen2 and hand-written packages produce: text formatting (<code>\code</code>, <code>\emph</code>, <code>\strong</code>, <code>\pkg</code>, <code>\sQuote</code>, ...), links (<code>\link</code>, <code>\url</code>, <code>\href</code>, <code>\email</code>, <code>\doi</code>), lists (<code>\itemize</code>, <code>\enumerate</code>, <code>\describe</code>), <code>\tabular</code>, <code>\preformatted</code>, equations (<code>\eqn</code>, <code>\deqn</code>, shown as text), <code>\if{html}</code> and <code>\ifelse</code>, and S3 and S4 methods in usage.</p>
+<p><code>\Sexpr</code> cannot be run without R and is left out, which mostly affects lifecycle badges.</p>
+</article></main>
+  </div>
+  <footer class="pb-footer"></footer>
+</body>
+</html>

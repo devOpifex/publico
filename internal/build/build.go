@@ -11,6 +11,7 @@ import (
 	"sync"
 
 	"publico/internal/markdown"
+	"publico/internal/rd"
 	"publico/internal/site"
 )
 
@@ -76,20 +77,35 @@ func Build(cfg Config, s *site.Site) error {
 	}
 
 	docs := make([]*markdown.Node, len(s.Pages))
+	rds := make([]*rd.Doc, len(s.Pages))
 	err = run(cfg.Workers, len(s.Pages), func(i int) error {
 		p := s.Pages[i]
-		src, err := os.ReadFile(filepath.Join(cfg.In, filepath.FromSlash(p.SrcPath)))
+		if p.Format == site.RdIndex {
+			return nil // generated; its title is set already
+		}
+		src, err := os.ReadFile(p.File)
 		if err != nil {
 			return err
 		}
-		docs[i] = markdown.Parse(src)
-		p.Title = markdown.Title(docs[i])
+		switch p.Format {
+		case site.Rd:
+			rds[i] = rd.Parse(src)
+			p.Title = rds[i].Name
+			p.Hidden = rds[i].Internal()
+		default:
+			docs[i] = markdown.Parse(src)
+			p.Title = markdown.Title(docs[i])
+		}
 		return nil
 	})
 	if err != nil {
 		return err
 	}
 	assignTitles(s)
+	ref, err := newReference(s, rds)
+	if err != nil {
+		return err
+	}
 
 	th, err := loadTheme(s)
 	if err != nil {
@@ -107,11 +123,25 @@ func Build(cfg Config, s *site.Site) error {
 	n := len(s.Pages)
 	err = run(cfg.Workers, n+len(s.Assets), func(i int) error {
 		if i < n {
-			return renderPage(cfg, s, th, s.Pages[i], docs[i], warn)
+			p := s.Pages[i]
+			return renderPage(cfg, s, th, p, func(root string) string {
+				switch p.Format {
+				case site.Rd:
+					return ref.page(rds[i], root, th.hl)
+				case site.RdIndex:
+					return ref.index(root)
+				}
+				opts := markdown.Options{
+					RewriteLink: func(dest string) string { return rewrite(s, p, root, dest, warn) },
+				}
+				if th.hl != nil {
+					opts.Highlight = th.hl.highlight
+				}
+				return markdown.Render(docs[i], opts)
+			})
 		}
 		a := s.Assets[i-n]
-		return copyFile(filepath.Join(cfg.In, filepath.FromSlash(a.SrcPath)),
-			filepath.Join(cfg.Out, filepath.FromSlash(a.OutPath)))
+		return copyFile(a.File, filepath.Join(cfg.Out, filepath.FromSlash(a.OutPath)))
 	})
 	if err != nil {
 		return err

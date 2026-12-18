@@ -5,6 +5,7 @@ import (
 	"flag"
 	"fmt"
 	"os"
+	"path/filepath"
 	"runtime"
 	"strings"
 	"time"
@@ -19,6 +20,7 @@ func main() {
 	workers := flag.Int("workers", runtime.NumCPU(), "number of parallel workers")
 	clean := flag.Bool("clean", false, "remove the output directory before building")
 	dry := flag.Bool("dry-run", false, "print the site tree and exit")
+	refName := flag.String("reference", "Reference", "title of the section generated from an R package's man/*.Rd files")
 	hl := flag.String("highlight", build.DefaultHighlight, `code highlighting style, "none" to disable, "list" to show styles`)
 	flag.Usage = func() {
 		fmt.Fprintf(os.Stderr, "usage: publico [flags] [input-dir]\n\n")
@@ -43,6 +45,15 @@ func main() {
 	start := time.Now()
 	s, err := site.Scan(*in)
 	if err != nil {
+		fail(err)
+	}
+	// An R package (DESCRIPTION + man/) in the folder containing the docs
+	// gets a reference section built from its .Rd files.
+	absIn, err := filepath.Abs(*in)
+	if err != nil {
+		fail(err)
+	}
+	if _, err := site.AddReference(s, filepath.Dir(absIn), *refName); err != nil {
 		fail(err)
 	}
 	if *dry {

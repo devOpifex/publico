@@ -11,7 +11,6 @@ import (
 	"path/filepath"
 	"strings"
 
-	"publico/internal/markdown"
 	"publico/internal/site"
 )
 
@@ -60,18 +59,15 @@ type PageData struct {
 	Content   template.HTML // rendered Markdown
 }
 
-func renderPage(cfg Config, s *site.Site, th *theme, p *site.Node, doc *markdown.Node,
-	warn func(string, ...any)) error {
+// renderPage executes the page template around content(root), where root
+// is the page's relative prefix to the site root.
+func renderPage(cfg Config, s *site.Site, th *theme, p *site.Node, content func(root string) string) error {
 	root := strings.Repeat("../", strings.Count(p.OutPath, "/"))
-	opts := markdown.Options{
-		RewriteLink: func(dest string) string { return rewrite(s, p, root, dest, warn) },
-	}
 	syntaxCSS := ""
 	if th.hl != nil {
-		opts.Highlight = th.hl.highlight
 		syntaxCSS = root + "syntax.css"
 	}
-	body := markdown.Render(doc, opts)
+	body := content(root)
 	var buf bytes.Buffer
 	err := th.tmpl.Execute(&buf, PageData{
 		Title:     p.Title,
