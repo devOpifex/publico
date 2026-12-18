@@ -11,6 +11,7 @@
   <header class="pb-header">
     <a class="pb-brand" href="../index.html">Publico</a>
     <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link" href="../writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link is-active" aria-current="true" href="../reference/index.html">Reference</a></li></ul></nav>
+    <a class="pb-repo" href="https://github.com/devOpifex/publico">GitHub</a>
   </header>
   <div class="pb-layout">
     <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><a class="pb-nav__title" href="../reference/index.html">Reference</a><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link is-current" aria-current="page" href="../reference/cli.html">Command line</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../reference/how-it-works.html">How it works</a></li></ul></nav></aside>
@@ -27,6 +28,7 @@
 <li><code>-clean</code>: delete the output folder before building</li>
 <li><code>-dry-run</code>: print the tree and output paths, write nothing</li>
 <li><code>-reference</code> <em>(default <code>Reference</code>)</em>: title of the <a href="../writing/r-packages.html">R package reference section</a>; the folder name is derived from it</li>
+<li><code>-repo</code> <em>(default <code>auto</code>)</em>: link to the source repository at the right of the header. <code>auto</code> uses git&#39;s <code>origin</code> remote, if the docs are in a git repository; pass a URL to set it, or <code>none</code> to hide it</li>
 <li><code>-highlight</code> <em>(default <code>publico</code>)</em>: <a href="../theming/syntax-highlighting.html">code highlighting style</a>; <code>none</code> turns it off, <code>list</code> prints all styles</li>
 </ul>
 <h2 id="exit-codes">Exit codes</h2>

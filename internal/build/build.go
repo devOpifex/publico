@@ -24,6 +24,8 @@ type Config struct {
 	// Highlight is a Chroma style name for code blocks, or "none".
 	// Empty means DefaultHighlight.
 	Highlight string
+	// Repo, if set, is linked at the right of the header.
+	Repo *Repo
 }
 
 // CheckDirs rejects output directories that overlap the input directory,

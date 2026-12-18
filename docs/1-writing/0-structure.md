@@ -38,6 +38,8 @@ Files and folders starting with a dot are ignored.
 
 An `index.md` is never listed as an item; you reach it by clicking its folder's heading.
 
+- **Source link**: if the docs are in a git repository, a link to its `origin` remote (GitHub, GitLab, Codeberg, ...) appears at the right of the top bar. SSH remotes become web links, and any credentials in the remote URL are removed. See `-repo` in the [command line](../3-reference/0-cli.md) reference.
+
 ## Titles
 
 A page's title is its first `# Heading`. Without one, the title comes from the file name: `0-get-started.md` becomes *Get started*. A folder takes the title of its `index.md`.

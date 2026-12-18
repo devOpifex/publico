@@ -11,6 +11,7 @@
   <header class="pb-header">
     <a class="pb-brand" href="../index.html">Publico</a>
     <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link" href="../writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link is-active" aria-current="true" href="../theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../reference/index.html">Reference</a></li></ul></nav>
+    <a class="pb-repo" href="https://github.com/devOpifex/publico">GitHub</a>
   </header>
   <div class="pb-layout">
     <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><a class="pb-nav__title" href="../theming/index.html">Theming</a><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link" href="../theming/css-classes.html">CSS classes</a></li><li class="pb-nav__item"><a class="pb-nav__link is-current" aria-current="page" href="../theming/custom-template.html">Custom template</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../theming/syntax-highlighting.html">Syntax highlighting</a></li></ul></nav></aside>
@@ -22,6 +23,7 @@
 <li><code>.SiteTitle</code>: the title of <code>docs/index.md</code></li>
 <li><code>.Root</code>: relative prefix to the site root, like <code>../../</code></li>
 <li><code>.Path</code>: this page&#39;s output path</li>
+<li><code>.RepoURL</code>, <code>.RepoName</code>: the source repository link and its label (such as <code>GitHub</code>), or empty</li>
 <li><code>.SyntaxCSS</code>: URL of <code>syntax.css</code>, or empty when highlighting is off</li>
 <li><code>.TopNav</code>: the top bar list, as HTML</li>
 <li><code>.Sidebar</code>: the sidebar, as HTML; empty when there is none</li>
@@ -40,6 +42,7 @@
   <span class="p">&lt;</span><span class="nt">header</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;pb-header&#34;</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;pb-brand&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;{{.Root}}index.html&#34;</span><span class="p">&gt;</span>{{.SiteTitle}}<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>
     <span class="p">&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;pb-topnav&#34;</span><span class="p">&gt;</span>{{.TopNav}}<span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;</span>
+    {{if .RepoURL}}<span class="p">&lt;</span><span class="nt">a</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;pb-repo&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;{{.RepoURL}}&#34;</span><span class="p">&gt;</span>{{.RepoName}}<span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span>{{end}}
   <span class="p">&lt;/</span><span class="nt">header</span><span class="p">&gt;</span>
   {{if .Sidebar}}<span class="p">&lt;</span><span class="nt">aside</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;pb-sidebar&#34;</span><span class="p">&gt;&lt;</span><span class="nt">nav</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;pb-nav&#34;</span><span class="p">&gt;</span>{{.Sidebar}}<span class="p">&lt;/</span><span class="nt">nav</span><span class="p">&gt;&lt;/</span><span class="nt">aside</span><span class="p">&gt;</span>{{end}}
   <span class="p">&lt;</span><span class="nt">main</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;pb-main&#34;</span><span class="p">&gt;&lt;</span><span class="nt">article</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;pb-content&#34;</span><span class="p">&gt;</span>{{.Content}}<span class="p">&lt;/</span><span class="nt">article</span><span class="p">&gt;&lt;/</span><span class="nt">main</span><span class="p">&gt;</span>

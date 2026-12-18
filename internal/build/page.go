@@ -54,6 +54,8 @@ type PageData struct {
 	Root      string        // relative prefix to the site root: "", "../", ...
 	Path      string        // output path of this page, e.g. "examples/example-1.html"
 	SyntaxCSS string        // URL of syntax.css; empty when highlighting is off
+	RepoURL   string        // source repository web URL; empty when unknown
+	RepoName  string        // its label, e.g. "GitHub"
 	TopNav    template.HTML // <ul class="pb-topnav__list">…
 	Sidebar   template.HTML // section navigation; empty when there is none
 	Content   template.HTML // rendered Markdown
@@ -68,6 +70,10 @@ func renderPage(cfg Config, s *site.Site, th *theme, p *site.Node, content func(
 		syntaxCSS = root + "syntax.css"
 	}
 	body := content(root)
+	repoURL, repoName := "", ""
+	if cfg.Repo != nil {
+		repoURL, repoName = cfg.Repo.URL, cfg.Repo.Name
+	}
 	var buf bytes.Buffer
 	err := th.tmpl.Execute(&buf, PageData{
 		Title:     p.Title,
@@ -75,6 +81,8 @@ func renderPage(cfg Config, s *site.Site, th *theme, p *site.Node, content func(
 		Root:      root,
 		Path:      p.OutPath,
 		SyntaxCSS: syntaxCSS,
+		RepoURL:   repoURL,
+		RepoName:  repoName,
 		TopNav:    topNav(s, p, root),
 		Sidebar:   sidebar(s, p, root),
 		Content:   template.HTML(body),

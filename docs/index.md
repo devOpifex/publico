@@ -15,3 +15,5 @@ publico            # docs/ -> html/
 - **Themeable**: every element has a stable `pb-` class; override one CSS file.
 
 New here? Start with [Get started](0-get-started.md).
+
+Source code, issues and releases: [github.com/devOpifex/publico](https://github.com/devOpifex/publico).

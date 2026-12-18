@@ -5,7 +5,7 @@ All generated markup uses these classes, so a theme only needs to target them.
 ## Page
 
 - `pb-page` on `<body>`
-- `pb-header`, `pb-brand` (the site title), `pb-footer`
+- `pb-header`, `pb-brand` (the site title), `pb-repo` (the source repository link), `pb-footer`
 
 ## Top navigation
 

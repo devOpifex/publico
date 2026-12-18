@@ -21,6 +21,7 @@ func main() {
 	clean := flag.Bool("clean", false, "remove the output directory before building")
 	dry := flag.Bool("dry-run", false, "print the site tree and exit")
 	refName := flag.String("reference", "Reference", "title of the section generated from an R package's man/*.Rd files")
+	repo := flag.String("repo", "auto", `source repository URL for the header; "auto" reads git's origin remote, "none" hides it`)
 	hl := flag.String("highlight", build.DefaultHighlight, `code highlighting style, "none" to disable, "list" to show styles`)
 	flag.Usage = func() {
 		fmt.Fprintf(os.Stderr, "usage: publico [flags] [input-dir]\n\n")
@@ -60,7 +61,17 @@ func main() {
 		site.Print(os.Stdout, s.Root)
 		return
 	}
-	cfg := build.Config{In: *in, Out: *out, Workers: *workers, Clean: *clean, Warn: os.Stderr, Highlight: *hl}
+	var r *build.Repo
+	switch *repo {
+	case "none":
+	case "auto":
+		r = build.DetectRepo(filepath.Dir(absIn))
+	default:
+		if r = build.ParseRepo(*repo); r == nil {
+			fail(fmt.Errorf("-repo: cannot make a web link from %q", *repo))
+		}
+	}
+	cfg := build.Config{In: *in, Out: *out, Workers: *workers, Clean: *clean, Warn: os.Stderr, Highlight: *hl, Repo: r}
 	if err := build.Build(cfg, s); err != nil {
 		fail(err)
 	}

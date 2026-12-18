@@ -11,6 +11,7 @@
   <header class="pb-header">
     <a class="pb-brand" href="{{.Root}}index.html">{{.SiteTitle}}</a>
     <nav class="pb-topnav" aria-label="Sections">{{.TopNav}}</nav>
+    {{if .RepoURL}}<a class="pb-repo" href="{{.RepoURL}}">{{.RepoName}}</a>{{end}}
   </header>
   <div class="pb-layout{{if not .Sidebar}} pb-layout--full{{end}}">
     {{if .Sidebar}}<aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages">{{.Sidebar}}</nav></aside>{{end}}

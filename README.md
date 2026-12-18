@@ -13,7 +13,7 @@ publico            # docs/ -> html/
 - **R packages:** if the folder containing `docs/` has a `DESCRIPTION` and `man/`, a searchable Reference section is built from the `.Rd` files.
 - **Easy theming:** stable `pb-` CSS classes; drop `style.css` or `template.html` into `docs/` to override.
 
-Flags: `-in`, `-out`, `-clean`, `-dry-run`, `-highlight`, `-reference`, `-workers`. See `publico -h`.
+Flags: `-in`, `-out`, `-clean`, `-dry-run`, `-highlight`, `-reference`, `-repo`, `-workers`. See `publico -h`.
 
 Full documentation is in [`docs/`](docs/index.md), built with Publico itself:
 

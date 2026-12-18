@@ -2,7 +2,7 @@
  * publico default theme. Override by placing style.css in your docs root.
  *
  * Class contract (all generated markup uses these):
- *   Page        .pb-page  .pb-header  .pb-brand  .pb-footer
+ *   Page        .pb-page  .pb-header  .pb-brand  .pb-repo (source link)  .pb-footer
  *   Top nav     .pb-topnav  .pb-topnav__list  .pb-topnav__item  .pb-topnav__link
  *   Layout      .pb-layout  .pb-layout--full (no sidebar)  .pb-sidebar  .pb-main
  *   Sidebar     .pb-nav  .pb-nav__title  .pb-nav__list  .pb-nav__item  .pb-nav__link
@@ -59,10 +59,13 @@
   background: var(--pb-bg);
   border-bottom: 1px solid var(--pb-border);
 }
-.pb-brand { font-weight: 700; color: var(--pb-accent) !important; }
-.pb-topnav__list { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; }
+.pb-brand { flex: none; font-weight: 700; color: var(--pb-accent) !important; }
+.pb-topnav { flex: 1 1 auto; min-width: 0; }
+.pb-topnav__list { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; overflow-x: auto; scrollbar-width: none; }
 .pb-topnav__link { color: var(--pb-muted) !important; white-space: nowrap; }
 .pb-topnav__link.is-active { color: var(--pb-fg) !important; font-weight: 600; }
+.pb-repo { flex: none; margin-left: auto; padding: .2rem .7rem; border: 1px solid var(--pb-accent); border-radius: 4px; white-space: nowrap; }
+.pb-repo:hover { text-decoration: none !important; background: var(--pb-surface); }
 
 /* Layout */
 .pb-layout {
