@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{if ne .Title .SiteTitle}}{{.Title}} · {{end}}{{.SiteTitle}}</title>
+  <link rel="stylesheet" href="{{.Root}}style.css">
+  {{if .SyntaxCSS}}<link rel="stylesheet" href="{{.SyntaxCSS}}">{{end}}
+</head>
+<body class="pb-page">
+  <header class="pb-header">
+    <a class="pb-brand" href="{{.Root}}index.html">{{.SiteTitle}}</a>
+    <nav class="pb-topnav" aria-label="Sections">{{.TopNav}}</nav>
+  </header>
+  <div class="pb-layout{{if not .Sidebar}} pb-layout--full{{end}}">
+    {{if .Sidebar}}<aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages">{{.Sidebar}}</nav></aside>{{end}}
+    <main class="pb-main"><article class="pb-content">
+{{.Content}}</article></main>
+  </div>
+  <footer class="pb-footer"></footer>
+</body>
+</html>

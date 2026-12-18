@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Command line · Publico</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../syntax.css">
+</head>
+<body class="pb-page">
+  <header class="pb-header">
+    <a class="pb-brand" href="../index.html">Publico</a>
+    <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link" href="../writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link is-active" aria-current="true" href="../reference/index.html">Reference</a></li></ul></nav>
+  </header>
+  <div class="pb-layout">
+    <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><a class="pb-nav__title" href="../reference/index.html">Reference</a><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link is-current" aria-current="page" href="../reference/cli.html">Command line</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../reference/how-it-works.html">How it works</a></li></ul></nav></aside>
+    <main class="pb-main"><article class="pb-content">
+<h1 id="command-line">Command line</h1>
+<pre><code>publico [flags] [input-dir]
+</code></pre>
+<p>The input folder can be given as the last argument or with <code>-in</code>.</p>
+<h2 id="flags">Flags</h2>
+<ul>
+<li><code>-in</code> <em>(default <code>docs</code>)</em>: folder of Markdown files</li>
+<li><code>-out</code> <em>(default <code>html</code>)</em>: folder to write the site to</li>
+<li><code>-workers</code> <em>(default: number of CPUs)</em>: parallel workers</li>
+<li><code>-clean</code>: delete the output folder before building</li>
+<li><code>-dry-run</code>: print the tree and output paths, write nothing</li>
+<li><code>-highlight</code> <em>(default <code>publico</code>)</em>: <a href="../theming/syntax-highlighting.html">code highlighting style</a>; <code>none</code> turns it off, <code>list</code> prints all styles</li>
+</ul>
+<h2 id="exit-codes">Exit codes</h2>
+<ul>
+<li><code>0</code>: success</li>
+<li><code>1</code>: build error, such as a missing <code>index.md</code></li>
+<li><code>2</code>: wrong usage</li>
+</ul>
+<p>The input and output folders must not contain each other. This stops <code>-clean</code> from deleting your docs.</p>
+<h2 id="example">Example</h2>
+<pre class="chroma"><code class="language-sh">$ publico -dry-run
+/  <span class="o">(</span>index.md -&gt; index.html<span class="o">)</span>
+  0-get-started.md -&gt; get-started.html
+  1-writing/  <span class="o">(</span>1-writing/index.md -&gt; writing/index.html<span class="o">)</span>
+    1-writing/0-structure.md -&gt; writing/structure.html
+</code></pre>
+</article></main>
+  </div>
+  <footer class="pb-footer"></footer>
+</body>
+</html>

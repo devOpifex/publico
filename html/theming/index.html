@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Theming · Publico</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../syntax.css">
+</head>
+<body class="pb-page">
+  <header class="pb-header">
+    <a class="pb-brand" href="../index.html">Publico</a>
+    <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link" href="../writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link is-active" aria-current="true" href="../theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../reference/index.html">Reference</a></li></ul></nav>
+  </header>
+  <div class="pb-layout">
+    <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><a class="pb-nav__title is-current" aria-current="page" href="../theming/index.html">Theming</a><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link" href="../theming/css-classes.html">CSS classes</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../theming/custom-template.html">Custom template</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../theming/syntax-highlighting.html">Syntax highlighting</a></li></ul></nav></aside>
+    <main class="pb-main"><article class="pb-content">
+<h1 id="theming">Theming</h1>
+<p>Publico ships a small default theme: a stylesheet and a page template, both built into the binary.</p>
+<p>To change the look, put your own files in the <strong>root</strong> of <code>docs/</code>:</p>
+<ul>
+<li><code>docs/style.css</code> replaces the stylesheet.</li>
+<li><code>docs/template.html</code> replaces the page template.</li>
+</ul>
+<p>Neither file is copied as an asset.</p>
+<p>The quickest change is overriding the CSS variables. Copy the default stylesheet and edit the top:</p>
+<pre class="chroma"><code class="language-css"><span class="p">:</span><span class="nd">root</span> <span class="p">{</span>
+  <span class="nv">--pb-accent</span><span class="p">:</span> <span class="mh">#c2410c</span><span class="p">;</span>
+  <span class="nv">--pb-font</span><span class="p">:</span> <span class="n">Georgia</span><span class="p">,</span> <span class="kc">serif</span><span class="p">;</span>
+  <span class="nv">--pb-sidebar-width</span><span class="p">:</span> <span class="mi">18</span><span class="kt">rem</span><span class="p">;</span>
+<span class="p">}</span>
+</code></pre>
+<p>See <a href="../theming/css-classes.html">CSS classes</a>, <a href="../theming/custom-template.html">Custom template</a> and <a href="../theming/syntax-highlighting.html">Syntax highlighting</a>.</p>
+</article></main>
+  </div>
+  <footer class="pb-footer"></footer>
+</body>
+</html>

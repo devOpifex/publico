@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Get started · Publico</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="syntax.css">
+</head>
+<body class="pb-page">
+  <header class="pb-header">
+    <a class="pb-brand" href="index.html">Publico</a>
+    <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link" href="writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="reference/index.html">Reference</a></li></ul></nav>
+  </header>
+  <div class="pb-layout">
+    <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link is-current" aria-current="page" href="get-started.html">Get started</a></li></ul></nav></aside>
+    <main class="pb-main"><article class="pb-content">
+<h1 id="get-started">Get started</h1>
+<h2 id="install">Install</h2>
+<p>You need Go 1.26 or newer.</p>
+<pre class="chroma"><code class="language-sh">git clone &lt;repo&gt; publico
+<span class="nb">cd</span> publico
+go build -o publico .
+</code></pre>
+<p>Move the <code>publico</code> binary somewhere on your <code>PATH</code>.</p>
+<h2 id="your-first-site">Your first site</h2>
+<p>Create a <code>docs/</code> folder with an <code>index.md</code>:</p>
+<pre class="chroma"><code class="language-sh">mkdir docs
+<span class="nb">echo</span> <span class="s2">&#34;# My project&#34;</span> &gt; docs/index.md
+<span class="nb">echo</span> <span class="s2">&#34;# Install&#34;</span> &gt; docs/0-install.md
+</code></pre>
+<p>Build it:</p>
+<pre class="chroma"><code class="language-sh">publico
+</code></pre>
+<p>Open <code>html/index.html</code> in a browser. No server needed: every link is relative.</p>
+<h2 id="next-steps">Next steps</h2>
+<ul>
+<li>Learn how <a href="writing/structure.html">folders become navigation</a>.</li>
+<li>See which <a href="writing/markdown.html">Markdown features</a> are supported.</li>
+<li>Make it yours with <a href="theming/index.html">theming</a>.</li>
+</ul>
+</article></main>
+  </div>
+  <footer class="pb-footer"></footer>
+</body>
+</html>

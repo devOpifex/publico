@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Publico</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="syntax.css">
+</head>
+<body class="pb-page">
+  <header class="pb-header">
+    <a class="pb-brand" href="index.html">Publico</a>
+    <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link" href="writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="reference/index.html">Reference</a></li></ul></nav>
+  </header>
+  <div class="pb-layout">
+    <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link" href="get-started.html">Get started</a></li></ul></nav></aside>
+    <main class="pb-main"><article class="pb-content">
+<h1 id="publico">Publico</h1>
+<p>A tiny static documentation site generator. One Go binary, no JavaScript in the output.</p>
+<p>Point it at a folder of Markdown files and get a folder of HTML pages back. The folder structure <strong>is</strong> the navigation.</p>
+<pre class="chroma"><code class="language-sh">publico            <span class="c1"># docs/ -&gt; html/</span>
+</code></pre>
+<ul>
+<li><strong>Small</strong>: one binary, about 2,000 lines of Go, one dependency (<a href="https://github.com/alecthomas/chroma">Chroma</a>, for code highlighting).</li>
+<li><strong>Fast</strong>: pages are parsed and rendered in parallel.</li>
+<li><strong>Predictable</strong>: what you see in <code>docs/</code> is what you get in the navigation.</li>
+<li><strong>Themeable</strong>: every element has a stable <code>pb-</code> class; override one CSS file.</li>
+</ul>
+<p>New here? Start with <a href="get-started.html">Get started</a>.</p>
+</article></main>
+  </div>
+  <footer class="pb-footer"></footer>
+</body>
+</html>

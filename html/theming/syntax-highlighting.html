@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Syntax highlighting · Publico</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../syntax.css">
+</head>
+<body class="pb-page">
+  <header class="pb-header">
+    <a class="pb-brand" href="../index.html">Publico</a>
+    <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link" href="../writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link is-active" aria-current="true" href="../theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../reference/index.html">Reference</a></li></ul></nav>
+  </header>
+  <div class="pb-layout">
+    <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><a class="pb-nav__title" href="../theming/index.html">Theming</a><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link" href="../theming/css-classes.html">CSS classes</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../theming/custom-template.html">Custom template</a></li><li class="pb-nav__item"><a class="pb-nav__link is-current" aria-current="page" href="../theming/syntax-highlighting.html">Syntax highlighting</a></li></ul></nav></aside>
+    <main class="pb-main"><article class="pb-content">
+<h1 id="syntax-highlighting">Syntax highlighting</h1>
+<p>Code blocks with a language are highlighted at build time by <a href="https://github.com/alecthomas/chroma">Chroma</a>. The colours go into a separate <code>syntax.css</code>, which the default template links on every page.</p>
+<h2 id="choosing-a-style">Choosing a style</h2>
+<p>The default style, <code>publico</code>, uses the same palette as the default theme. Pick any other Chroma style with <code>-highlight</code>:</p>
+<pre class="chroma"><code class="language-sh">publico -highlight dracula
+publico -highlight github     <span class="c1"># a light style</span>
+publico -highlight list       <span class="c1"># print every style name</span>
+publico -highlight none       <span class="c1"># no highlighting, no syntax.css</span>
+</code></pre>
+<p>An unknown name stops the build with an error.</p>
+<h2 id="styling-it-yourself">Styling it yourself</h2>
+<p>Highlighted blocks look like this:</p>
+<pre class="chroma"><code class="language-html"><span class="p">&lt;</span><span class="nt">pre</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;chroma&#34;</span><span class="p">&gt;&lt;</span><span class="nt">code</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;language-go&#34;</span><span class="p">&gt;&lt;</span><span class="nt">span</span> <span class="na">class</span><span class="o">=</span><span class="s">&#34;kd&#34;</span><span class="p">&gt;</span>func<span class="p">&lt;/</span><span class="nt">span</span><span class="p">&gt;</span> ...<span class="p">&lt;/</span><span class="nt">code</span><span class="p">&gt;&lt;/</span><span class="nt">pre</span><span class="p">&gt;</span>
+</code></pre>
+<p>Each token gets a short Chroma class: <code>kd</code> for declaration keywords, <code>s</code> for strings, <code>c1</code> for comments, and so on. The easiest way to make your own colours is to build once, copy the generated <code>syntax.css</code> as a starting point, and add your changes to <code>docs/style.css</code>. That file loads before <code>syntax.css</code>, so use rules at least as specific, such as <code>.pb-content .chroma .kd</code>.</p>
+<p>If you write a custom <code>template.html</code>, link <code>{{.SyntaxCSS}}</code> as shown in <a href="../theming/custom-template.html">Custom template</a>.</p>
+</article></main>
+  </div>
+  <footer class="pb-footer"></footer>
+</body>
+</html>

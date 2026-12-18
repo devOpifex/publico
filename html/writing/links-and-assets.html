@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Links and assets · Publico</title>
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="../syntax.css">
+</head>
+<body class="pb-page">
+  <header class="pb-header">
+    <a class="pb-brand" href="../index.html">Publico</a>
+    <nav class="pb-topnav" aria-label="Sections"><ul class="pb-topnav__list"><li class="pb-topnav__item"><a class="pb-topnav__link is-active" aria-current="true" href="../writing/index.html">Writing docs</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../theming/index.html">Theming</a></li><li class="pb-topnav__item"><a class="pb-topnav__link" href="../reference/index.html">Reference</a></li></ul></nav>
+  </header>
+  <div class="pb-layout">
+    <aside class="pb-sidebar"><nav class="pb-nav" aria-label="Pages"><a class="pb-nav__title" href="../writing/index.html">Writing docs</a><ul class="pb-nav__list"><li class="pb-nav__item"><a class="pb-nav__link" href="../writing/structure.html">Structure and navigation</a></li><li class="pb-nav__item"><a class="pb-nav__link" href="../writing/markdown.html">Markdown</a></li><li class="pb-nav__item"><a class="pb-nav__link is-current" aria-current="page" href="../writing/links-and-assets.html">Links and assets</a></li></ul></nav></aside>
+    <main class="pb-main"><article class="pb-content">
+<h1 id="links-and-assets">Links and assets</h1>
+<h2 id="linking-pages">Linking pages</h2>
+<p>Link to other pages by their <strong>source</strong> file, relative to the current file:</p>
+<pre class="chroma"><code class="language-markdown">[<span class="nt">Install</span>](<span class="na">../0-get-started.md</span>)
+[<span class="nt">A section</span>](<span class="na">0-structure.md#ordering</span>)
+[<span class="nt">A folder</span>](<span class="na">../2-theming/</span>)
+</code></pre>
+<p>Publico rewrites these to the generated pages, for example <a href="../theming/index.html">this link to theming</a>. Links to a folder go to its <code>index.md</code>.</p>
+<p>Links to missing pages print a warning during the build:</p>
+<pre><code>publico: warning: 1-writing/0-structure.md: broken link &#34;nope.md&#34;
+</code></pre>
+<p>External links (<code>https://...</code>), absolute paths (<code>/...</code>) and fragments (<code>#...</code>) are left alone.</p>
+<h2 id="images-and-other-files">Images and other files</h2>
+<p>Any file that is not Markdown is copied as-is, following the renamed folders. An image at <code>1-examples/diagram.png</code> ends up at <code>examples/diagram.png</code>, so a relative link from a page in the same folder keeps working:</p>
+<pre class="chroma"><code class="language-markdown">![<span class="nt">Diagram</span>](<span class="na">diagram.png</span>)
+</code></pre>
+<p>Here is the Publico logo, stored next to this page:</p>
+<p><img src="../writing/logo.svg" alt="Publico logo"></p>
+</article></main>
+  </div>
+  <footer class="pb-footer"></footer>
+</body>
+</html>
