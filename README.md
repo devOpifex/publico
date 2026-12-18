@@ -1,6 +1,6 @@
 # Publico
 
-A tiny static documentation site generator. One Go binary, no JavaScript in the output.
+A tiny static documentation site generator. One Go binary, no JavaScript in the output. **Support for R packages**
 
 ```sh
 go build -o publico .
